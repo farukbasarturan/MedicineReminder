@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#121212">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="20dp"
+        app:cardBackgroundColor="#1E1E1E"
+        android:layout_marginBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="20dp"
+            android:gravity="center">
+
+            <RelativeLayout
+                android:layout_width="110dp"
+                android:layout_height="110dp">
+                <ProgressBar
+                    android:id="@+id/mainProgressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/circle_progress" />
+                <TextView
+                    android:id="@+id/txtYuzde"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="%0"
+                    android:textColor="#BB86FC"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="25dp"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/txtToplamSayac"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 İLAÇ"
+                    android:textColor="#03DAC6"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Toplam İlaç Durumu"
+                    android:textColor="#888888" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="#1E1E1E"
+        android:layout_marginBottom="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="YENİ HATIRLATICI"
+                android:textColor="#BB86FC"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/editIlacAd"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="İlaç Adı"
+                android:textColorHint="#555555"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#333333"
+                android:paddingLeft="10dp"
+                android:layout_marginBottom="10dp"
+                android:inputType="textCapWords" />
+
+            <EditText
+                android:id="@+id/editSaat"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:focusable="false"
+                android:hint="Kullanım Saati Seçin"
+                android:textColorHint="#555555"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#333333"
+                android:paddingLeft="10dp"
+                android:layout_marginBottom="10dp" />
+
+            <EditText
+                android:id="@+id/editStok"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Mevcut Stok Miktarı"
+                android:textColorHint="#555555"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#333333"
+                android:paddingLeft="10dp"
+                android:layout_marginBottom="15dp"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnKaydet"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="HATIRLATICIYI KAYDET"
+                android:backgroundTint="#BB86FC"
+                android:textColor="#121212"
+                android:textStyle="bold"
+                app:rippleColor="#FFFFFF" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/txtBosDurum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:text="Henüz bir ilaç planı oluşturmadınız."
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
